@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stop Car Performance – RP Bewerbung</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: linear-gradient(135deg, #0f0f0f, #1a1a1a); color: #fff; }
+        header { background: #111; padding: 20px; text-align: center; border-bottom: 3px solid red; }
+        header img { width: 220px; margin-bottom: 15px; }
+        header h1 { font-family: 'Orbitron', sans-serif; color: red; letter-spacing: 2px; }
+        .container { max-width: 900px; margin: 40px auto; background: #1c1c1c; padding: 30px; border-radius: 15px; box-shadow: 0 0 25px rgba(255,0,0,0.3); }
+        h2 { margin-bottom: 20px; color: #ff2e2e; }
+        label { display: block; margin-top: 15px; margin-bottom: 5px; font-weight: 600; }
+        input, select, textarea { width: 100%; padding: 12px; border-radius: 8px; border: none; outline: none; background: #2a2a2a; color: #fff; }
+        textarea { resize: vertical; min-height: 120px; }
+        .row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .btn { margin-top: 25px; background: red; color: #fff; padding: 15px; border: none; border-radius: 10px; font-size: 16px; font-weight: 600; cursor: pointer; transition: 0.3s ease; }
+        .btn:hover { background: #cc0000; }
+        .success { margin-top: 20px; padding: 15px; background: #1e3f1e; border-radius: 10px; display: none; }
+        .error { margin-top: 20px; padding: 15px; background: #4a1a1a; border-radius: 10px; display: none; }
+        footer { text-align: center; margin: 40px 0; color: #aaa; }
+        @media(max-width: 768px) { .row { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="STOP CAR LOGO.png" alt="Stop Car Performance Logo">
+    <h1>STOP CAR PERFORMANCE</h1>
+    <p>Offizielle RP Bewerbung</p>
+</header>
+
+<div class="container">
+    <h2>Persönliche Informationen</h2>
+    <form id="applicationForm">
+        <div class="row">
+            <div>
+                <label>Vorname (IC)</label>
+                <input type="text" id="vorname" required>
+            </div>
+            <div>
+                <label>Nachname (IC)</label>
+                <input type="text" id="nachname" required>
+            </div>
+        </div>
+
+        <div class="row">
+            <div>
+                <label>Alter (IC)</label>
+                <input type="number" id="alter" required>
+            </div>
+            <div>
+                <label>Telefonnummer (IC)</label>
+                <input type="text" id="telefon" required>
+            </div>
+        </div>
+
+        <label>Discord Name</label>
+        <input type="text" id="discord" required>
+
+        <label>Wie lange spielst du auf dem Server?</label>
+        <input type="text" id="spielzeit" required>
+
+        <label>Warum möchtest du bei Stop Car Performance arbeiten?</label>
+        <textarea id="motivation" required></textarea>
+
+        <label>Welche Erfahrungen hast du mit Tuning / Mechaniker RP?</label>
+        <textarea id="erfahrung" required></textarea>
+
+        <label>Deine Stärken</label>
+        <textarea id="staerken" required></textarea>
+
+        <label>Deine Schwächen</label>
+        <textarea id="schwaechen" required></textarea>
+
+        <label>Verfügbarkeit pro Woche</label>
+        <select id="verfuegbarkeit">
+            <option>5-10 Stunden</option>
+            <option>10-20 Stunden</option>
+            <option>20+ Stunden</option>
+        </select>
+
+        <button type="submit" class="btn">Bewerbung absenden</button>
+        <div class="success" id="successMsg">✅ Bewerbung erfolgreich an Discord gesendet!</div>
+        <div class="error" id="errorMsg">❌ Fehler beim Senden. Bitte überprüfe den Webhook.</div>
+    </form>
+</div>
+
+<footer>
+    © 2026 Stop Car Performance RP – Alle Rechte vorbehalten
+</footer>
+
+<script>
+// ⚠️ HIER DEINEN DISCORD WEBHOOK EINTRAGEN
+const webhookURL = "HIER_DEIN_DISCORD_WEBHOOK_URL_EINFÜGEN";
+
+const form = document.getElementById("applicationForm");
+
+form.addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const data = {
+        embeds: [{
+            title: "🚗 Neue Bewerbung - Stop Car Performance",
+            color: 16711680,
+            fields: [
+                { name: "Vorname", value: document.getElementById("vorname").value, inline: true },
+                { name: "Nachname", value: document.getElementById("nachname").value, inline: true },
+                { name: "Alter", value: document.getElementById("alter").value, inline: true },
+                { name: "Telefon", value: document.getElementById("telefon").value, inline: true },
+                { name: "Discord", value: document.getElementById("discord").value, inline: false },
+                { name: "Server Spielzeit", value: document.getElementById("spielzeit").value, inline: false },
+                { name: "Motivation", value: document.getElementById("motivation").value.substring(0, 1024) },
+                { name: "Erfahrung", value: document.getElementById("erfahrung").value.substring(0, 1024) },
+                { name: "Stärken", value: document.getElementById("staerken").value.substring(0, 1024) },
+                { name: "Schwächen", value: document.getElementById("schwaechen").value.substring(0, 1024) },
+                { name: "Verfügbarkeit", value: document.getElementById("verfuegbarkeit").value }
+            ],
+            footer: { text: "Stop Car Performance Bewerbungssystem" },
+            timestamp: new Date()
+        }]
+    };
+
+    try {
+        const response = await fetch(webhookURL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+        });
+
+        if (response.ok) {
+            document.getElementById("successMsg").style.display = "block";
+            document.getElementById("errorMsg").style.display = "none";
+            form.reset();
+        } else {
+            throw new Error("Webhook Fehler");
+        }
+    } catch (error) {
+        document.getElementById("errorMsg").style.display = "block";
+        document.getElementById("successMsg").style.display = "none";
+    }
+});
+</script>
+
+</body>
+</html>
+
+<script>
+// 🔴 Beispiel Webhook (NICHT ECHT)
+const webhookURL = "https://discord.com/api/webhooks/1478844645445337128/pK20dG7xVo_KXP4Cy8Oc34ZU43WIo2-hw5M-KVyAWfCqu_2khh8VTkYGWurbxi3beTdz";
+
+async function sendeBewerbung() {
+
+    const data = {
+        username: "Stop Car Bewerbungs System",
+        embeds: [{
+            title: "🚗 Neue Bewerbung - Stop Car Performance",
+            color: 16711680,
+            fields: [
+                { name: "Name", value: "Max Mustermann", inline: false },
+                { name: "Alter", value: "25", inline: true },
+                { name: "Discord", value: "max#1234", inline: true },
+                { name: "Motivation", value: "Ich möchte bei Stop Car Performance arbeiten, weil...", inline: false }
+            ],
+            footer: {
+                text: "Stop Car Performance RP System"
+            },
+            timestamp: new Date().toISOString()
+        }]
+    };
+
+    try {
+        const response = await fetch(webhookURL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+        });
+
+        if (response.ok) {
+            alert("✅ Bewerbung erfolgreich an Discord gesendet!");
+        } else {
+            alert("❌ Fehler beim Senden!");
+        }
+
+    } catch (error) {
+        alert("❌ Verbindung fehlgeschlagen!");
+    }
+}
+</script>
+
+<button onclick="sendeBewerbung()">Bewerbung absenden</button>
